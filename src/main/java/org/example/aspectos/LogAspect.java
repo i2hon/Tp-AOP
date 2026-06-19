@@ -13,7 +13,8 @@ import java.time.format.DateTimeFormatter;
 @Aspect
 public class LogAspect {
 
-    @Before("@annotation(org.example.aspectos.Log)")
+    //@Before("@annotation(org.example.aspectos.Log)")
+    @Before("execution(* *(..)) && @annotation(org.example.aspectos.Log)")
     public void logInvocation(JoinPoint jp) {
 
         //Obtener el nombre del metodo
